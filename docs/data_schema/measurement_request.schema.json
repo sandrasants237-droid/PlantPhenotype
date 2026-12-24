@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plantphenotype:s01:measurement-request:0.1.0",
+  "title": "PlantPhenotype S01 measurement request",
+  "description": "Structural JSON schema. Runtime additionally checks finite binary64 numbers, rectangular masks, total cells, distinct line endpoints, matching supplied derived scale, and parent-run identity. Physical suitability declarations are not physical validation.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "plant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "image_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "mask_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "parent_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic",
+        "user_supplied"
+      ]
+    },
+    "sample_kind": {
+      "enum": [
+        "tomato_leaflet",
+        "geometry_target"
+      ]
+    },
+    "mask": {
+      "type": "object",
+      "properties": {
+        "encoding": {
+          "const": "binary_rows"
+        },
+        "coordinate_system": {
+          "const": "pixel_edges_xy"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "^[01]+$"
+          }
+        }
+      },
+      "required": [
+        "encoding",
+        "coordinate_system",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "calibration_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "method": {
+              "const": "uniform_scale"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "coordinate_system": {
+              "const": "pixel_edges_xy"
+            },
+            "geometry_status": {
+              "enum": [
+                "uniform_planar",
+                "unverified"
+              ]
+            },
+            "mm_per_pixel": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "calibration_id",
+            "method",
+            "unit",
+            "coordinate_system",
+            "geometry_status",
+            "mm_per_pixel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "calibration_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "method": {
+              "const": "manual_line"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "coordinate_system": {
+              "const": "pixel_edges_xy"
+            },
+            "geometry_status": {
+              "enum": [
+                "uniform_planar",
+                "unverified"
+              ]
+            },
+            "start_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "end_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "reference_length": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mm_per_pixel": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "calibration_id",
+            "method",
+            "unit",
+            "coordinate_system",
+            "geometry_status",
+            "start_xy",
+            "end_xy",
+            "reference_length"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "landmarks": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "tip_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "confirmed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "base_xy",
+            "tip_xy",
+            "confirmed"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "planar_confirmed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "petiole_excluded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "obstruction_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "clipped": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "severe_curl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mask_reviewed": {
+          "type": "boolean"
+        },
+        "holes_reviewed": {
+          "type": "boolean"
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "auto_accepted",
+            "manual_confirmed"
+          ]
+        }
+      },
+      "required": [
+        "planar_confirmed",
+        "petiole_excluded",
+        "obstruction_present",
+        "clipped",
+        "severe_curl",
+        "mask_reviewed",
+        "holes_reviewed",
+        "review_status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "plant_id",
+    "sample_id",
+    "image_id",
+    "mask_id",
+    "run_id",
+    "parent_run_id",
+    "data_origin",
+    "sample_kind",
+    "mask",
+    "calibration",
+    "landmarks",
+    "context"
+  ],
+  "additionalProperties": false
+}

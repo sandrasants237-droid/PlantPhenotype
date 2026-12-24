@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plantphenotype:schema:image-request:0.2.0",
+  "title": "PlantPhenotype S02 image processing request",
+  "description": "Strict structural contract. Calibration and anatomical coordinates refer to the EXIF-oriented image pixel edges; segmentation ROI and edit indices refer to the analysis crop. Physical planarity, anatomical validity, image bounds, box ordering, RGB lower<=upper, total pixel/edit work, distinct IDs, finite binary64 encoding and byte limits remain runtime checks. JSON Schema integer includes mathematically integral JSON numbers such as 1.0; the Python runtime additionally requires actual integers for raster indices. No field establishes physical accuracy.",
+  "type": "object",
+  "properties": {
+    "pipeline_schema_version": {
+      "const": "0.2.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "plant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "image_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "mask_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "parent_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic",
+        "user_supplied"
+      ]
+    },
+    "sample_kind": {
+      "enum": [
+        "tomato_leaflet",
+        "geometry_target"
+      ]
+    },
+    "crop_box": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/box"
+        }
+      ]
+    },
+    "segmentation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "otsu"
+            },
+            "foreground": {
+              "enum": [
+                "dark",
+                "light"
+              ]
+            },
+            "roi": {
+              "$ref": "#/$defs/box"
+            }
+          },
+          "required": [
+            "method",
+            "foreground"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rgb_range"
+            },
+            "lower": {
+              "$ref": "#/$defs/rgb"
+            },
+            "upper": {
+              "$ref": "#/$defs/rgb"
+            },
+            "roi": {
+              "$ref": "#/$defs/box"
+            }
+          },
+          "required": [
+            "method",
+            "lower",
+            "upper"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "mask_edits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edit"
+      },
+      "minItems": 0,
+      "maxItems": 128
+    },
+    "calibration": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "calibration_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "start_xy": {
+              "$ref": "#/$defs/point"
+            },
+            "end_xy": {
+              "$ref": "#/$defs/point"
+            },
+            "reference_length_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "calibration_id",
+            "start_xy",
+            "end_xy",
+            "reference_length_mm"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "landmarks": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "base_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "tip_xy": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": -1000000000.0,
+                "maximum": 1000000000.0
+              }
+            },
+            "confirmed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "base_xy",
+            "tip_xy",
+            "confirmed"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "view": {
+          "enum": [
+            "perpendicular_declared",
+            "unverified",
+            "strong_perspective"
+          ]
+        },
+        "lens_distortion": {
+          "enum": [
+            "negligible_declared",
+            "unverified",
+            "strong"
+          ]
+        }
+      },
+      "required": [
+        "view",
+        "lens_distortion"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "planar_confirmed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "petiole_excluded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "obstruction_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "clipped": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "severe_curl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mask_reviewed": {
+          "type": "boolean"
+        },
+        "holes_reviewed": {
+          "type": "boolean"
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "auto_accepted",
+            "manual_confirmed"
+          ]
+        },
+        "quality_reviewed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "planar_confirmed",
+        "petiole_excluded",
+        "obstruction_present",
+        "clipped",
+        "severe_curl",
+        "mask_reviewed",
+        "holes_reviewed",
+        "review_status",
+        "quality_reviewed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "pipeline_schema_version",
+    "project_id",
+    "plant_id",
+    "sample_id",
+    "image_id",
+    "mask_id",
+    "run_id",
+    "parent_run_id",
+    "data_origin",
+    "sample_kind",
+    "crop_box",
+    "segmentation",
+    "mask_edits",
+    "calibration",
+    "landmarks",
+    "geometry",
+    "context"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -1000000000.0,
+        "maximum": 1000000000.0
+      }
+    },
+    "box": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 16384
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "indices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -1000000000,
+        "maximum": 1000000000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rgb": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "edit": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "paint_rect"
+            },
+            "box": {
+              "$ref": "#/$defs/box"
+            },
+            "value": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "box",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "paint_pixels"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/indices"
+              },
+              "minItems": 1,
+              "maxItems": 65536,
+              "uniqueItems": true
+            },
+            "value": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "points",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "keep_component"
+            },
+            "seed": {
+              "$ref": "#/$defs/indices"
+            }
+          },
+          "required": [
+            "op",
+            "seed"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

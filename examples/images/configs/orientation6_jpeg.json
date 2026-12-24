@@ -1,0 +1,56 @@
+{
+  "pipeline_schema_version": "0.2.0",
+  "project_id": "synthetic-image-project",
+  "plant_id": "synthetic-geometric-target",
+  "sample_id": "synthetic-orientation6_jpeg",
+  "image_id": "image-orientation6_jpeg",
+  "mask_id": "mask-orientation6_jpeg",
+  "run_id": "run-orientation6_jpeg",
+  "parent_run_id": null,
+  "data_origin": "synthetic",
+  "sample_kind": "geometry_target",
+  "crop_box": null,
+  "segmentation": {
+    "method": "otsu",
+    "foreground": "dark"
+  },
+  "mask_edits": [],
+  "calibration": {
+    "calibration_id": "synthetic-line-0.5-mm-per-pixel",
+    "start_xy": [
+      20,
+      100
+    ],
+    "end_xy": [
+      120,
+      100
+    ],
+    "reference_length_mm": 50
+  },
+  "landmarks": {
+    "base_xy": [
+      40,
+      50
+    ],
+    "tip_xy": [
+      120,
+      50
+    ],
+    "confirmed": true
+  },
+  "geometry": {
+    "view": "perpendicular_declared",
+    "lens_distortion": "negligible_declared"
+  },
+  "context": {
+    "planar_confirmed": true,
+    "petiole_excluded": null,
+    "obstruction_present": false,
+    "clipped": false,
+    "severe_curl": false,
+    "mask_reviewed": true,
+    "holes_reviewed": true,
+    "review_status": "manual_confirmed",
+    "quality_reviewed": true
+  }
+}

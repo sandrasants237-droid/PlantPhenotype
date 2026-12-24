@@ -1,0 +1,917 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plantphenotype:s01:measurement-result:0.1.0",
+  "title": "PlantPhenotype S01 candidate measurement result",
+  "description": "A software record with exploratory evidence grade C. Python validation adds identity/hash consistency, normalization, UTC timestamps, metric/null-state rules, and geometric/scaling consistency. It does not validate physical measurement accuracy.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "software_version": {
+      "const": "0.1.1"
+    },
+    "algorithm_version": {
+      "const": "pixel-cell-chord-1"
+    },
+    "measurement_contract_version": {
+      "const": "0.1.0"
+    },
+    "computed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "plant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "image_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "mask_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "parent_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data_origin": {
+      "enum": [
+        "synthetic",
+        "user_supplied"
+      ]
+    },
+    "sample_kind": {
+      "enum": [
+        "tomato_leaflet",
+        "geometry_target"
+      ]
+    },
+    "status": {
+      "enum": [
+        "COMPUTABLE",
+        "NEEDS_REVIEW",
+        "NOT_COMPUTABLE"
+      ]
+    },
+    "evidence_grade": {
+      "const": "C"
+    },
+    "formal_statistics_eligible": {
+      "const": false
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "auto_accepted",
+        "manual_confirmed"
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "projected_area_cm2": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "cm2"
+                },
+                "status": {
+                  "const": "computed_candidate"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "unit": {
+                  "const": "cm2"
+                },
+                "status": {
+                  "const": "missing"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]*$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "leaflet_length_mm": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "status": {
+                  "const": "computed_candidate"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "status": {
+                  "const": "missing"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]*$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "leaflet_width_mm": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "status": {
+                  "const": "computed_candidate"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "status": {
+                  "const": "missing"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]*$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "aspect_ratio": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "1"
+                },
+                "status": {
+                  "const": "computed_candidate"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "unit": {
+                  "const": "1"
+                },
+                "status": {
+                  "const": "missing"
+                },
+                "reason_codes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]*$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "status",
+                "reason_codes"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "projected_area_cm2",
+        "leaflet_length_mm",
+        "leaflet_width_mm",
+        "aspect_ratio"
+      ],
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "review",
+              "info"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "metrics": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "projected_area_cm2",
+                "leaflet_length_mm",
+                "leaflet_width_mm",
+                "aspect_ratio"
+              ]
+            }
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "message",
+          "metrics"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "foreground_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "component_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hole_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "touches_border": {
+          "type": "boolean"
+        },
+        "length_px": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width_px": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width_chord": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "width_px": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "chord_start_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "chord_end_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "axis_position_px": {
+                  "type": "number"
+                },
+                "support_kind": {
+                  "enum": [
+                    "attained",
+                    "one_sided_limit"
+                  ]
+                },
+                "diagnostics": {
+                  "type": "object",
+                  "description": "Algorithm diagnostics; all values must be finite JSON."
+                }
+              },
+              "required": [
+                "width_px",
+                "chord_start_xy",
+                "chord_end_xy",
+                "axis_position_px",
+                "support_kind",
+                "diagnostics"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "foreground_pixels",
+        "component_count",
+        "hole_count",
+        "touches_border",
+        "length_px",
+        "width_px",
+        "width_chord"
+      ],
+      "additionalProperties": false
+    },
+    "derived_scale_mm_per_pixel": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input": {
+      "$ref": "#/$defs/request"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "mask_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_is_normalized": {
+          "const": true
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "input_sha256",
+        "mask_sha256",
+        "input_is_normalized",
+        "calibration_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "software_version",
+    "algorithm_version",
+    "measurement_contract_version",
+    "computed_at_utc",
+    "project_id",
+    "plant_id",
+    "sample_id",
+    "image_id",
+    "mask_id",
+    "run_id",
+    "parent_run_id",
+    "data_origin",
+    "sample_kind",
+    "status",
+    "evidence_grade",
+    "formal_statistics_eligible",
+    "review_status",
+    "metrics",
+    "issues",
+    "geometry",
+    "derived_scale_mm_per_pixel",
+    "input",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "request": {
+      "title": "PlantPhenotype S01 measurement request",
+      "description": "Structural JSON schema. Runtime additionally checks finite binary64 numbers, rectangular masks, total cells, distinct line endpoints, matching supplied derived scale, and parent-run identity. Physical suitability declarations are not physical validation.",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "plant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "sample_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "image_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "mask_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "parent_run_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_origin": {
+          "enum": [
+            "synthetic",
+            "user_supplied"
+          ]
+        },
+        "sample_kind": {
+          "enum": [
+            "tomato_leaflet",
+            "geometry_target"
+          ]
+        },
+        "mask": {
+          "type": "object",
+          "properties": {
+            "encoding": {
+              "const": "binary_rows"
+            },
+            "coordinate_system": {
+              "const": "pixel_edges_xy"
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4096,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^[01]+$"
+              }
+            }
+          },
+          "required": [
+            "encoding",
+            "coordinate_system",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "calibration": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "calibration_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+                },
+                "method": {
+                  "const": "uniform_scale"
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "coordinate_system": {
+                  "const": "pixel_edges_xy"
+                },
+                "geometry_status": {
+                  "enum": [
+                    "uniform_planar",
+                    "unverified"
+                  ]
+                },
+                "mm_per_pixel": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "calibration_id",
+                "method",
+                "unit",
+                "coordinate_system",
+                "geometry_status",
+                "mm_per_pixel"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "calibration_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f]+$"
+                },
+                "method": {
+                  "const": "manual_line"
+                },
+                "unit": {
+                  "const": "mm"
+                },
+                "coordinate_system": {
+                  "const": "pixel_edges_xy"
+                },
+                "geometry_status": {
+                  "enum": [
+                    "uniform_planar",
+                    "unverified"
+                  ]
+                },
+                "start_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "end_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "reference_length": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "mm_per_pixel": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "calibration_id",
+                "method",
+                "unit",
+                "coordinate_system",
+                "geometry_status",
+                "start_xy",
+                "end_xy",
+                "reference_length"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "landmarks": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "base_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "tip_xy": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000000000.0,
+                    "maximum": 1000000000.0
+                  }
+                },
+                "confirmed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "base_xy",
+                "tip_xy",
+                "confirmed"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "planar_confirmed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "petiole_excluded": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "obstruction_present": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "clipped": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "severe_curl": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "mask_reviewed": {
+              "type": "boolean"
+            },
+            "holes_reviewed": {
+              "type": "boolean"
+            },
+            "review_status": {
+              "enum": [
+                "unreviewed",
+                "auto_accepted",
+                "manual_confirmed"
+              ]
+            }
+          },
+          "required": [
+            "planar_confirmed",
+            "petiole_excluded",
+            "obstruction_present",
+            "clipped",
+            "severe_curl",
+            "mask_reviewed",
+            "holes_reviewed",
+            "review_status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "project_id",
+        "plant_id",
+        "sample_id",
+        "image_id",
+        "mask_id",
+        "run_id",
+        "parent_run_id",
+        "data_origin",
+        "sample_kind",
+        "mask",
+        "calibration",
+        "landmarks",
+        "context"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
